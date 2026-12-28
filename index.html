@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동아리 성장 탐구 보고서 · 파우스트</title>
+<style>
+:root{--ink:#1d2430;--sub:#5b6472;--line:#cfd5dd;--bg:#eef1f4;--card:#fff;--main:#1f4e79;--soft:#e8eff6;--bad:#b3261e;--ok:#1d6b3f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--main);color:#fff;padding:28px 16px 24px}
+header>div,main{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:26px;line-height:1.3}
+header p{margin:6px 0 0;opacity:.9}
+main{padding:16px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin:28px 0 12px}
+h3{font-size:18px;margin:0}
+.desc,.hint{color:var(--sub);font-size:15px;margin:2px 0 0}
+label.q{display:block;font-weight:700;margin-top:18px}
+input[type=text],input[type=date],input[type=password],textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #9aa4b1;border-radius:6px;padding:10px 12px;margin-top:6px}
+textarea{resize:vertical;min-height:72px;display:block}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.chip:focus-within{outline:3px solid #7fb0de;outline-offset:1px}
+.bad{border-color:var(--bad)!important;box-shadow:0 0 0 1px var(--bad)}
+.cnt{text-align:right;color:var(--sub);font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.row label{font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:700;border-radius:6px;padding:11px 20px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--main)}
+button:disabled{opacity:.55;cursor:default}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start}
+.no{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.no input,.chip input{width:18px;height:18px;margin:0;accent-color:var(--main)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:2px;border-radius:6px}
+.chip{display:flex;gap:7px;align-items:center;border:1px solid #9aa4b1;border-radius:6px;padding:6px 12px;font-size:15px;cursor:pointer}
+.chip:has(input:checked){background:var(--soft);border-color:var(--main)}
+.date{max-width:210px}
+.note{background:var(--soft);border-radius:6px;padding:12px 14px;margin-top:14px}
+.err{color:var(--bad);font-weight:700;margin:12px 0 0;min-height:0}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.file{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:13px}
+.file img,.file .pdf{display:grid;place-items:center;width:100%;height:96px;object-fit:cover;background:var(--bg);border-radius:4px;font-weight:700}
+.file span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:6px 0}
+.file button{padding:4px 10px;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px}
+.bar>div{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.bar button{flex:none}
+#stat{font-size:15px;color:var(--sub)}
+#stat.ok{color:var(--ok);font-weight:700}#stat.warn{color:var(--bad);font-weight:700}
+footer{text-align:center;font-size:14px;padding-top:8px}footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div><h1>동아리 성장 탐구 보고서</h1><p>파우스트 · 통일 논술, 통일 토론, 한빛제 준비</p></div></header>
+<main>
+  <section class="card" id="login">
+    <h3>먼저 본인 확인</h3>
+    <p class="desc">번호 4자리는 직접 정하세요. 다시 들어와 이어 쓸 때 똑같이 넣어야 합니다.</p>
+    <form id="lf" style="margin-top:14px">
+      <div class="row">
+        <label>학번 5자리<input type="text" id="sid" inputmode="numeric" maxlength="5" placeholder="20315" autocomplete="off"></label>
+        <label>이름<input type="text" id="name" maxlength="20" autocomplete="off"></label>
+        <label>번호 4자리<input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      </div>
+      <p class="err" id="lerr" role="alert"></p>
+      <button id="go">시작하기 / 이어 쓰기</button>
+    </form>
+    <div class="note" id="fresh" hidden>
+      <b>이 정보로 저장된 글이 없습니다.</b><br>처음 쓰는 거라면 새로 시작하세요. 전에 쓴 적이 있다면 학번, 이름, 번호를 다시 확인하세요.
+      <div style="margin-top:10px"><button type="button" id="new">새로 쓰기</button></div>
+    </div>
+  </section>
+
+  <div id="form" hidden></div>
+  <footer><a href="admin.html">교사용</a></footer>
+</main>
+<div class="bar" id="bar" hidden><div><button type="button" id="submit">제출하기</button><span id="stat" role="status"></span></div></div>
+
+<script src="form.js?v=1"></script>
+<script type="module">
+if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+const F = window.FORM, esc = F.esc, $ = id => document.getElementById(id);
+const V = 'https://www.gstatic.com/firebasejs/10.12.5/';
+const fbReady = Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-firestore.js')]).then(([a, fs]) => ({ fs, db: fs.getFirestore(a.initializeApp(F.firebase)) }));
+fbReady.catch(() => {});
+const limit = (p, ms = 25000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+const why = e => (e && (e.code || e.message)) || e;
+
+let me = null, data = {}, submittedAt = null, files = {}, busy = false, timer = null, dirty = false, chain = Promise.resolve();
+
+/* ---------- 화면 만들기 ---------- */
+const ta = (q, rows) => `<label class="q" for="${q.k}">${q.t}</label><p class="hint" id="${q.k}_h">${q.q}</p><textarea id="${q.k}" data-k="${q.k}" rows="${rows}" maxlength="3000" aria-describedby="${q.k}_h"></textarea><div class="cnt" data-c="${q.k}">0자</div>`;
+$('form').innerHTML = `
+<section class="card"><h3 id="who"></h3><p class="desc">본인이 직접 활동하고 탐구한 내용을 구체적으로 쓰세요. 쓰는 동안 자동으로 저장됩니다.</p>
+${ta(F.topic, 2)}</section>
+<h2>1. 활동 기록: 내가 실제로 한 일</h2>
+${F.acts.map(a => `<section class="card"><div class="head"><div><h3>${a.t}</h3><p class="desc">${a.d}</p></div>
+<label class="no"><input type="checkbox" id="${a.k}_no" data-no="${a.k}">참여하지 않았어요</label></div>
+<div id="${a.k}_body"><label class="q" for="${a.k}_date">활동일 (선택)</label><input type="date" class="date" id="${a.k}_date" data-k="${a.k}_date">${a.qs.map(q => ta(q, q.rows)).join('')}</div></section>`).join('')}
+<h2>2. 성장 탐구: 세 활동을 돌아보며</h2>
+${F.grow.map(g => `<section class="card"><h3><label for="${g.k}">${g.t}</label></h3><p class="hint" id="${g.k}_h">${g.q}</p>
+<div class="chips" id="${g.k}_rel" role="group" aria-label="관련 활동">${F.acts.map(a => `<label class="chip"><input type="checkbox" data-rel="${g.k}" value="${a.k}">${a.short}</label>`).join('')}</div>
+<textarea id="${g.k}" data-k="${g.k}" rows="6" maxlength="3000" aria-describedby="${g.k}_h" style="margin-top:12px"></textarea><div class="cnt" data-c="${g.k}">0자</div></section>`).join('')}
+<h2>활동 자료 (선택)</h2>
+<section class="card"><p class="desc" style="margin:0 0 12px">논술 답안, 토론 메모, 축제 준비 사진 등을 최대 ${F.slots.length}개까지 올릴 수 있습니다. 사진은 자동으로 줄어들고, PDF는 700KB까지 됩니다.</p>
+<button type="button" class="ghost" id="pick">사진·PDF 고르기</button><input type="file" id="file" accept="image/*,application/pdf" multiple hidden>
+<p class="err" id="ferr" role="alert"></p><div class="files" id="files"></div></section>
+<p class="err" id="serr" role="alert"></p>`;
+
+/* ---------- 들어가기 ---------- */
+async function keyOf(sid, name, pin) {
+  const enc = new TextEncoder(), base = await crypto.subtle.importKey('raw', enc.encode(sid + '|' + name.replace(/\s+/g, '') + '|' + pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('yangji-faust2026'), iterations: 300000 }, base, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const LS = () => 'faust2026-' + me.key;
+const readLocal = () => { try { return JSON.parse(localStorage.getItem(LS()) || 'null'); } catch (e) { return null; } };
+$('lf').addEventListener('input', () => { $('fresh').hidden = true; });
+$('lf').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const sid = $('sid').value.trim(), name = $('name').value.replace(/\s+/g, ''), pin = $('pin').value.trim();
+  const bad = !/^[1-3]\d{4}$/.test(sid) ? ['sid', '학번을 5자리 숫자로 쓰세요. (예: 20315)'] : !name ? ['name', '이름을 쓰세요.'] : !/^\d{4}$/.test(pin) ? ['pin', '번호를 숫자 4자리로 쓰세요.'] : null;
+  $('lerr').textContent = bad ? bad[1] : '';
+  if (bad) { $(bad[0]).focus(); return; }
+  $('go').disabled = true; $('go').textContent = '불러오는 중…';
+  try {
+    const { fs, db } = await limit(fbReady);
+    me = { sid, name, key: await keyOf(sid, name, pin) };
+    const snap = await limit(fs.getDoc(fs.doc(db, F.col, me.key))), local = readLocal();
+    if (!snap.exists() && !local) { $('fresh').hidden = false; $('new').focus(); return; }
+    let at = 0;
+    if (snap.exists()) {
+      const v = snap.data();
+      try { data = JSON.parse(v.json) || {}; } catch (e) { data = {}; }
+      submittedAt = v.submittedAt ? v.submittedAt.toDate() : null; at = v.updatedAt ? v.updatedAt.toMillis() : 0;
+    }
+    if (local && local.at > at) { data = local.data; dirty = true; }
+    open();
+    if (snap.exists()) loadFiles();
+  } catch (e) { $('lerr').textContent = '불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. (' + why(e) + ')'; }
+  finally { $('go').disabled = false; $('go').textContent = '시작하기 / 이어 쓰기'; }
+});
+$('new').addEventListener('click', () => { data = {}; open(); });
+
+function open() {
+  $('pin').value = '';
+  $('login').hidden = true; $('form').hidden = false; $('bar').hidden = false;
+  $('who').textContent = me.sid + ' ' + me.name;
+  document.querySelectorAll('[data-k]').forEach(el => { el.value = data[el.dataset.k] || ''; });
+  document.querySelectorAll('[data-no]').forEach(el => { el.checked = !!data[el.dataset.no + '_no']; });
+  document.querySelectorAll('[data-rel]').forEach(el => { el.checked = (data[el.dataset.rel + '_rel'] || []).includes(el.value); });
+  paint(); state(); window.scrollTo(0, 0);
+  if (dirty && !submittedAt) schedule(0);
+}
+function paint() {
+  document.querySelectorAll('[data-c]').forEach(c => { c.textContent = $(c.dataset.c).value.length + '자'; });
+  F.acts.forEach(a => { $(a.k + '_body').hidden = $(a.k + '_no').checked; });
+}
+function collect() {
+  const d = {};
+  document.querySelectorAll('[data-k]').forEach(el => { d[el.dataset.k] = el.value; });
+  document.querySelectorAll('[data-no]').forEach(el => { d[el.dataset.no + '_no'] = el.checked; });
+  F.grow.forEach(g => { d[g.k + '_rel'] = [...document.querySelectorAll(`[data-rel="${g.k}"]:checked`)].map(x => x.value); });
+  return d;
+}
+
+/* ---------- 저장 ---------- */
+function state(msg, cls) {
+  const s = $('stat');
+  $('submit').textContent = busy ? '제출 중…' : submittedAt ? '다시 제출하기' : '제출하기';
+  if (msg) { s.textContent = msg; s.className = cls || ''; return; }
+  if (submittedAt && dirty) { s.textContent = '고친 내용은 다시 제출해야 반영됩니다.'; s.className = 'warn'; }
+  else if (submittedAt) { s.textContent = F.fmt(submittedAt) + ' 제출 완료'; s.className = 'ok'; }
+  else { s.textContent = '아직 제출하지 않았습니다.'; s.className = ''; }
+}
+async function put(st) {
+  const { fs, db } = await limit(fbReady), sent = JSON.stringify(collect());
+  await limit(fs.setDoc(fs.doc(db, F.col, me.key), { sid: me.sid, name: me.name, state: st, json: sent, updatedAt: fs.serverTimestamp(), submittedAt: st === 'submitted' ? fs.serverTimestamp() : null }));
+  if (JSON.stringify(collect()) === sent) { dirty = false; try { localStorage.removeItem(LS()); } catch (e) {} }
+}
+const queue = fn => (chain = chain.catch(() => {}).then(fn));
+function schedule(ms = 3000) {
+  clearTimeout(timer);
+  timer = setTimeout(() => queue(async () => {
+    if (submittedAt || busy || !dirty) return;
+    try { state('저장 중…'); await put('draft'); state('자동 저장됨. 아직 제출하지 않았습니다.'); }
+    catch (e) { state('서버에 저장하지 못했습니다. 이 기기에는 남아 있습니다.', 'warn'); schedule(15000); }
+  }), ms);
+}
+function changed(ev) {
+  if (!me || !ev.target.closest('#form') || ev.target.id === 'file') return;
+  ev.target.classList.remove('bad'); ev.target.closest('.chips')?.classList.remove('bad');
+  dirty = true; paint();
+  try { localStorage.setItem(LS(), JSON.stringify({ at: Date.now(), data: collect() })); } catch (e) {}
+  if (submittedAt) state(); else schedule();
+}
+$('form').addEventListener('input', changed);
+document.addEventListener('visibilitychange', () => { if (document.hidden && me && dirty && !submittedAt) schedule(0); });
+window.addEventListener('beforeunload', e => { if (me && dirty) e.preventDefault(); });
+
+$('submit').addEventListener('click', async () => {
+  if (busy) return;
+  const miss = F.missing(collect());
+  document.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+  if (miss.length) {
+    miss.forEach(m => $(m.k)?.classList.add('bad'));
+    $('serr').textContent = '아직 쓰지 않은 칸이 있습니다: ' + miss.map(m => m.t).join(', ');
+    state('빈칸 ' + miss.length + '곳을 채워야 제출됩니다.', 'warn');
+    const el = $(miss[0].k); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); (el.matches('.chips') ? el.querySelector('input') : el).focus({ preventScroll: true });
+    return;
+  }
+  $('serr').textContent = '';
+  if (!confirm(me.sid + ' ' + me.name + '\n보고서를 제출할까요? 제출한 뒤에도 고쳐서 다시 낼 수 있습니다.')) return;
+  clearTimeout(timer); busy = true; $('submit').disabled = true; state('제출 중…');
+  try { await queue(() => put('submitted')); submittedAt = new Date(); busy = false; state(); alert('제출되었습니다.'); }
+  catch (e) { busy = false; state('제출하지 못했습니다. 다시 눌러 주세요. (' + why(e) + ')', 'warn'); }
+  finally { busy = false; $('submit').disabled = false; }
+});
+
+/* ---------- 첨부 ---------- */
+function drawFiles() {
+  $('files').innerHTML = F.slots.filter(s => files[s]).map(s => {
+    const f = files[s], img = f.dataUrl.startsWith('data:image/jpeg');
+    return `<div class="file">${img ? `<img src="${esc(f.dataUrl)}" alt="">` : '<div class="pdf">PDF</div>'}<span>${esc(f.name)}</span><button type="button" class="ghost" data-del="${s}">삭제</button></div>`;
+  }).join('');
+  $('pick').disabled = F.slots.every(s => files[s]);
+}
+async function loadFiles() {
+  try {
+    const { fs, db } = await fbReady;
+    (await Promise.all(F.slots.map(s => limit(fs.getDoc(fs.doc(db, F.col, me.key, 'files', s)))))).forEach((d, i) => { if (d.exists()) files[F.slots[i]] = d.data(); });
+    drawFiles();
+  } catch (e) { $('ferr').textContent = '올린 자료를 불러오지 못했습니다. 새로고침해 주세요.'; }
+}
+const asUrl = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+async function shrink(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    for (const [side, q] of [[1600, .82], [1400, .72], [1100, .65], [800, .6]]) {
+      const r = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length < 950000) return d;
+    }
+    throw new Error('big');
+  } finally { URL.revokeObjectURL(u); }
+}
+$('pick').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async () => {
+  const list = [...$('file').files]; $('file').value = ''; $('ferr').textContent = '';
+  if (!list.length) return;
+  $('pick').disabled = true; $('pick').textContent = '올리는 중…'; const errs = [];
+  try {
+    const { fs, db } = await limit(fbReady), ref = fs.doc(db, F.col, me.key);
+    await queue(async () => { if (!(await limit(fs.getDoc(ref))).exists()) await put('draft'); }); // 첨부는 보고서가 저장돼 있어야 올라감
+    for (const f of list) {
+      const s = F.slots.find(x => !files[x]);
+      if (!s) { errs.push('최대 ' + F.slots.length + '개까지만 올릴 수 있습니다.'); break; }
+      try {
+        const pdf = f.type === 'application/pdf';
+        if (pdf && f.size > 700 * 1024) { errs.push(f.name + ': PDF가 700KB보다 큽니다. 사진으로 찍어 올려 주세요.'); continue; }
+        const v = { name: f.name.slice(0, 80), dataUrl: pdf ? await asUrl(f) : await shrink(f) };
+        await limit(fs.setDoc(fs.doc(ref, 'files', s), v), 60000); files[s] = v; drawFiles();
+      } catch (e) { errs.push(f.name + ': 올리지 못했습니다. JPG나 PNG 사진인지 확인해 주세요.'); }
+    }
+  } catch (e) { errs.push('올리지 못했습니다. 인터넷 연결을 확인해 주세요.'); }
+  $('ferr').textContent = errs.join(' '); $('pick').textContent = '사진·PDF 고르기'; drawFiles();
+});
+$('files').addEventListener('click', async ev => {
+  const s = ev.target.dataset.del; if (!s || !confirm('이 자료를 삭제할까요?')) return;
+  ev.target.disabled = true;
+  try { const { fs, db } = await fbReady; await limit(fs.deleteDoc(fs.doc(db, F.col, me.key, 'files', s))); delete files[s]; } catch (e) { $('ferr').textContent = '삭제하지 못했습니다. 다시 눌러 주세요.'; }
+  drawFiles();
+});
+</script>
+</body>
+</html>
